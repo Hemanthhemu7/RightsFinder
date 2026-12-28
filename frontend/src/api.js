@@ -56,6 +56,10 @@ export function fetchDocuments() {
   return request('/documents');
 }
 
+export function fetchQuiz(count = 6) {
+  return request(`/quiz?count=${encodeURIComponent(count)}`);
+}
+
 export async function downloadAnalysisReport({
   situation,
   summary,
