@@ -2,6 +2,10 @@
 
 A full-stack Citizen Awareness & LegalTech web application that helps people understand their **Fundamental Rights under Part III (Articles 12–35) of the Constitution of India** in plain, everyday language.
 
+- **Live Web App:** https://rightsfinder-frontend.onrender.com
+- **Live Backend API Docs (Swagger):** https://rightsfinder-backend.onrender.com/docs
+- **GitHub Repository:** https://github.com/Hemanthhemu7/RightsFinder
+
 > **Mandatory Disclaimer:** This is for awareness, not legal advice. Consult a lawyer.
 
 ---
