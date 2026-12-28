@@ -1,0 +1,167 @@
+[
+  {
+    "id": "national",
+    "state": "All India (National)",
+    "type": "National",
+    "authority_name": "National Legal Services Authority (NALSA)",
+    "helpline": "15100",
+    "high_court": "Supreme Court of India, New Delhi",
+    "official_portal": "https://nalsa.gov.in/",
+    "address": "B-Block, Ground Floor, Additional Building Complex, Supreme Court of India, New Delhi - 110001",
+    "constitutional_note": "Under Article 32 of the Indian Constitution, citizens may approach the Supreme Court for enforcement of Part III Fundamental Rights."
+  },
+  {
+    "id": "delhi",
+    "state": "Delhi (NCT)",
+    "type": "Union Territory",
+    "authority_name": "Delhi State Legal Services Authority (DSLSA)",
+    "helpline": "1516",
+    "high_court": "High Court of Delhi, New Delhi",
+    "official_portal": "https://dslsa.org/",
+    "address": "Central Office, Patiala House Courts Complex, New Delhi - 110001",
+    "constitutional_note": "National NALSA Helpline 15100 is also accessible across Delhi for free legal aid awareness."
+  },
+  {
+    "id": "maharashtra",
+    "state": "Maharashtra",
+    "type": "State",
+    "authority_name": "Maharashtra State Legal Services Authority (MSLSA)",
+    "helpline": "15100",
+    "high_court": "Bombay High Court, Mumbai",
+    "official_portal": "https://legalservices.maharashtra.gov.in/",
+    "address": "105, High Court (PWD) Building, Fort, Mumbai - 400032",
+    "constitutional_note": "District Legal Services Authorities operate in each district court complex across Maharashtra."
+  },
+  {
+    "id": "karnataka",
+    "state": "Karnataka",
+    "type": "State",
+    "authority_name": "Karnataka State Legal Services Authority (KSLSA)",
+    "helpline": "15100",
+    "high_court": "High Court of Karnataka, Bengaluru",
+    "official_portal": "https://kslsa.kar.nic.in/",
+    "address": "Nyaya Degula, 1st Floor, H. Siddaiah Road, Bengaluru - 560027",
+    "constitutional_note": "Benches operate at Bengaluru, Dharwad, and Kalaburagi for regional citizen access."
+  },
+  {
+    "id": "tamil-nadu",
+    "state": "Tamil Nadu",
+    "type": "State",
+    "authority_name": "Tamil Nadu State Legal Services Authority (TNSLSA)",
+    "helpline": "15100",
+    "high_court": "Madras High Court, Chennai",
+    "official_portal": "https://www.tnlegalservices.tn.gov.in/",
+    "address": "North Fort Road, High Court Campus, Chennai - 600104",
+    "constitutional_note": "District Legal Services Authorities serve every district across Tamil Nadu."
+  },
+  {
+    "id": "telangana",
+    "state": "Telangana",
+    "type": "State",
+    "authority_name": "Telangana State Legal Services Authority (TSLSA)",
+    "helpline": "15100",
+    "high_court": "High Court for the State of Telangana, Hyderabad",
+    "official_portal": "https://tslsa.telangana.gov.in/",
+    "address": "High Court Building, Nyaya Seva Sadan, Hyderabad - 500066",
+    "constitutional_note": "Legal aid clinics and District Legal Services Authorities operate across Telangana."
+  },
+  {
+    "id": "andhra-pradesh",
+    "state": "Andhra Pradesh",
+    "type": "State",
+    "authority_name": "Andhra Pradesh State Legal Services Authority (APSLSA)",
+    "helpline": "15100",
+    "high_court": "High Court of Andhra Pradesh, Amaravati",
+    "official_portal": "https://apslsa.ap.nic.in/",
+    "address": "High Court Buildings, Nelapadu, Amaravati - 522239",
+    "constitutional_note": "District Legal Services Authorities operate across all districts of Andhra Pradesh."
+  },
+  {
+    "id": "kerala",
+    "state": "Kerala",
+    "type": "State",
+    "authority_name": "Kerala State Legal Services Authority (KeLSA)",
+    "helpline": "15100",
+    "high_court": "High Court of Kerala, Ernakulam",
+    "official_portal": "https://kelsa.nic.in/",
+    "address": "Niyama Sahaya Bhavan, High Court Compound, Ernakulam, Kochi - 682031",
+    "constitutional_note": "Taluk and District Legal Services Committees operate statewide across Kerala."
+  },
+  {
+    "id": "uttar-pradesh",
+    "state": "Uttar Pradesh",
+    "type": "State",
+    "authority_name": "Uttar Pradesh State Legal Services Authority (UPSLSA)",
+    "helpline": "15100",
+    "high_court": "High Court of Judicature at Allahabad (Prayagraj)",
+    "official_portal": "https://upslsa.up.nic.in/",
+    "address": "3rd Floor, Jawahar Bhawan Annexe, Lucknow - 226001",
+    "constitutional_note": "Principal seat at Prayagraj with a bench at Lucknow."
+  },
+  {
+    "id": "west-bengal",
+    "state": "West Bengal",
+    "type": "State",
+    "authority_name": "West Bengal State Legal Services Authority (SLSA WB)",
+    "helpline": "15100",
+    "high_court": "Calcutta High Court, Kolkata",
+    "official_portal": "https://wbslsa.bangla.gov.in/",
+    "address": "City Civil Court Building, 2 & 3 Kiran Shankar Roy Road, Kolkata - 700001",
+    "constitutional_note": "District Legal Services Authorities operate in all districts of West Bengal."
+  },
+  {
+    "id": "gujarat",
+    "state": "Gujarat",
+    "type": "State",
+    "authority_name": "Gujarat State Legal Services Authority (GSLSA)",
+    "helpline": "15100",
+    "high_court": "High Court of Gujarat, Ahmedabad",
+    "official_portal": "https://gujarathighcourt.nic.in/gslsa",
+    "address": "Sola, Sarkhej-Gandhinagar Highway, Ahmedabad - 380060",
+    "constitutional_note": "District Legal Services Authorities are established in every district court complex."
+  },
+  {
+    "id": "rajasthan",
+    "state": "Rajasthan",
+    "type": "State",
+    "authority_name": "Rajasthan State Legal Services Authority (RSLSA)",
+    "helpline": "15100",
+    "high_court": "Rajasthan High Court, Jodhpur",
+    "official_portal": "https://rslsa.rajasthan.gov.in/",
+    "address": "Rajasthan High Court Campus, Jaipur Bench, Jaipur - 302005",
+    "constitutional_note": "Principal seat at Jodhpur with a bench at Jaipur."
+  },
+  {
+    "id": "punjab",
+    "state": "Punjab",
+    "type": "State",
+    "authority_name": "Punjab State Legal Services Authority (PULSA)",
+    "helpline": "15100",
+    "high_court": "Punjab and Haryana High Court, Chandigarh",
+    "official_portal": "https://pulsa.punjab.gov.in/",
+    "address": "Site No. 126, Sector 69, SAS Nagar (Mohali) - 160062",
+    "constitutional_note": "Shared High Court at Chandigarh with District Legal Services Authorities statewide."
+  },
+  {
+    "id": "bihar",
+    "state": "Bihar",
+    "type": "State",
+    "authority_name": "Bihar State Legal Services Authority (BSLSA)",
+    "helpline": "15100",
+    "high_court": "Patna High Court, Patna",
+    "official_portal": "https://bslsa.bihar.gov.in/",
+    "address": "Budh Marg, Opposite Museum, Patna - 800001",
+    "constitutional_note": "District Legal Services Authorities operate across all districts of Bihar."
+  },
+  {
+    "id": "madhya-pradesh",
+    "state": "Madhya Pradesh",
+    "type": "State",
+    "authority_name": "Madhya Pradesh State Legal Services Authority (MPSLSA)",
+    "helpline": "15100",
+    "high_court": "High Court of Madhya Pradesh, Jabalpur",
+    "official_portal": "https://mpslsa.gov.in/",
+    "address": "574, South Civil Lines, Jabalpur - 482001",
+    "constitutional_note": "Principal seat at Jabalpur with benches at Indore and Gwalior."
+  }
+]

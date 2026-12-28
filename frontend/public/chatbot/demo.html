@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Widget Standalone Demo</title>
+    <link rel="stylesheet" href="./chatbot.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        padding: 48px 24px;
+      }
+      main {
+        max-width: 680px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 32px;
+      }
+      code, pre {
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      pre {
+        padding: 14px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Standalone Chatbot Widget Demo</h1>
+      <p>
+        This page demonstrates the drop-in <code>.cb-</code> scoped chatbot widget with
+        no external dependencies and zero style collisions.
+      </p>
+      <h2>Embed in any web app</h2>
+      <pre><code>&lt;link rel="stylesheet" href="/chatbot/chatbot.css" /&gt;
+&lt;script&gt;
+  window.RIGHTSFINDER_CHAT_CONFIG = {
+    endpoint: '/api/chat',
+    useMockFallback: true,
+    initialTheme: 'light', // 'light' | 'dark' | 'auto'
+  };
+&lt;/script&gt;
+&lt;script type="module" src="/chatbot/chatbot.js"&gt;&lt;/script&gt;</code></pre>
+      <p>Click the floating button in the bottom-right corner to test the widget.</p>
+    </main>
+
+    <script>
+      window.RIGHTSFINDER_CHAT_CONFIG = {
+        endpoint: '/api/chat',
+        useMockFallback: true,
+        initialTheme: 'auto',
+      };
+    </script>
+    <script type="module" src="./chatbot.js"></script>
+  </body>
+</html>

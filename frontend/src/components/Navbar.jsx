@@ -1,0 +1,66 @@
+import React from 'react';
+import { Scale } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { id: 'analyze', label: 'Situation Analyzer' },
+  { id: 'browse', label: 'Browse Articles' },
+  { id: 'resources', label: 'Legal Aid & Docs' },
+  { id: 'history', label: 'Query History' },
+];
+
+export default function Navbar({ activeTab, onTabChange, historyCount }) {
+  return (
+    <header className="bg-light-primary text-light-on-primary border-b border-light-primary-container sticky top-0 z-30">
+      <div className="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        {/* Brand */}
+        <button
+          type="button"
+          onClick={() => onTabChange('analyze')}
+          className="flex items-center gap-gutter-sm text-left focus:outline-none group"
+        >
+          <div className="w-10 h-10 rounded bg-light-primary-container border border-accent-gold flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+            <Scale className="w-5 h-5 text-accent-gold" strokeWidth={2} aria-hidden="true" />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-headline text-title-lg text-light-on-primary leading-tight">
+              RightsFinder
+            </span>
+            <span className="font-body text-label-sm text-light-on-primary-container leading-tight">
+              Know Your Constitutional Rights
+            </span>
+          </div>
+        </button>
+
+        {/* Primary Navigation */}
+        <nav
+          aria-label="Primary Navigation"
+          className="flex flex-wrap items-center gap-gutter-xs"
+        >
+          {NAV_ITEMS.map(({ id, label }) => {
+            const active = activeTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => onTabChange(id)}
+                className={`px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-150 inline-flex items-center gap-2 ${
+                  active
+                    ? 'bg-light-primary-container text-light-on-primary border border-accent-gold'
+                    : 'text-light-on-primary-container border border-transparent hover:bg-light-primary-container hover:text-light-on-primary'
+                }`}
+              >
+                <span>{label}</span>
+                {id === 'history' && historyCount > 0 && (
+                  <span className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-sm bg-accent-gold text-light-primary leading-none tabular-nums">
+                    {historyCount}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+  );
+}

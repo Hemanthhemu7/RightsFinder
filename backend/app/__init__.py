@@ -1,0 +1,1 @@
+"""RightsFinder backend package."""

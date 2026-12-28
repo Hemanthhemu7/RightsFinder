@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RightsFinder — Know Your Rights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=PT+Sans:wght@400;700&family=Source+Code+Pro:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/chatbot/chatbot.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      window.RIGHTSFINDER_CHAT_CONFIG = {
+        endpoint: '/api/chat',
+        useMockFallback: true,
+        initialTheme: 'light',
+      };
+    </script>
+    <script type="module" src="/chatbot/chatbot.js"></script>
+  </body>
+</html>
