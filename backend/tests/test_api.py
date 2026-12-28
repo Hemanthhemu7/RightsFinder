@@ -186,6 +186,19 @@ def test_history_lifecycle():
         assert client.get("/api/history").json()["total"] == 0
 
 
+def test_rag_vector_search_endpoint():
+    with _client() as client:
+        r = client.get("/api/rag/search", params={"q": "cops locked up my friend with no advocate", "top_k": 3})
+        assert r.status_code == 200
+        data = r.json()
+        assert data["engine"] == "tfidf-cosine-vector-rag"
+        assert data["disclaimer"] == MANDATORY_DISCLAIMER
+        assert len(data["results"]) >= 1
+        top_nums = [item["article_number"] for item in data["results"]]
+        assert "22" in top_nums
+        assert all(0.0 <= item["similarity_score"] <= 1.0 for item in data["results"])
+
+
 def teardown_module(_module):
     if TEST_DB.exists():
         try:
