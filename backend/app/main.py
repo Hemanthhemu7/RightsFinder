@@ -50,6 +50,7 @@ from app.services.documents import (
 )
 from app.services.gemini_service import analyze_with_gemini_or_fallback
 from app.services.guardrails import SUGGESTED_TOPICS, check_query_scope
+from app.services.rag_engine import retrieve_top_articles
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -462,3 +463,29 @@ def download_analysis_report(payload: AnalysisReportRequest):
             "X-RightsFinder-Disclaimer": MANDATORY_DISCLAIMER,
         },
     )
+
+
+@app.get("/api/rag/search", tags=["RAG"])
+def rag_vector_search(
+    q: str = Query(..., min_length=2, max_length=500, description="Query to run through the TF-IDF vector RAG retriever"),
+    top_k: int = Query(default=5, ge=1, le=10),
+    db: Session = Depends(get_db),
+):
+    """Inspect live RAG vector retrieval scores (TF-IDF + cosine similarity)."""
+    hits = retrieve_top_articles(q.strip(), db, top_k=top_k)
+    return {
+        "disclaimer": MANDATORY_DISCLAIMER,
+        "engine": "tfidf-cosine-vector-rag",
+        "query": q.strip(),
+        "total": len(hits),
+        "results": [
+            {
+                "article_number": art.article_number,
+                "title": art.title,
+                "category": art.category,
+                "similarity_score": score,
+                "constitution_text": art.constitution_text,
+            }
+            for art, score in hits
+        ],
+    }
