@@ -50,6 +50,7 @@ from app.services.documents import (
 )
 from app.services.gemini_service import analyze_with_gemini_or_fallback
 from app.services.guardrails import SUGGESTED_TOPICS, check_query_scope
+from app.services.quiz import get_quiz_questions
 from app.services.rag_engine import retrieve_top_articles
 
 logging.basicConfig(level=logging.INFO)
@@ -489,3 +490,9 @@ def rag_vector_search(
             for art, score in hits
         ],
     }
+
+
+@app.get("/api/quiz", tags=["Quiz"])
+def quiz_questions(count: int = Query(default=6, ge=1, le=10)):
+    """Return randomized Constitutional Rights awareness quiz questions."""
+    return get_quiz_questions(count=count)
