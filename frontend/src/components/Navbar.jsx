@@ -5,6 +5,7 @@ const NAV_ITEMS = [
   { id: 'analyze', label: 'Situation Analyzer' },
   { id: 'browse', label: 'Browse Articles' },
   { id: 'resources', label: 'Legal Aid & Docs' },
+  { id: 'quiz', label: 'Rights Quiz' },
   { id: 'history', label: 'Query History' },
 ];
 
