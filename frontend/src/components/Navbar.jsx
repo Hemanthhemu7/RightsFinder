@@ -1,5 +1,5 @@
 import React from 'react';
-import { Scale } from 'lucide-react';
+import { Moon, Scale, Sun } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'analyze', label: 'Situation Analyzer' },
@@ -8,7 +8,13 @@ const NAV_ITEMS = [
   { id: 'history', label: 'Query History' },
 ];
 
-export default function Navbar({ activeTab, onTabChange, historyCount }) {
+export default function Navbar({
+  activeTab,
+  onTabChange,
+  historyCount,
+  darkMode,
+  onToggleDarkMode,
+}) {
   return (
     <header className="bg-light-primary text-light-on-primary border-b border-light-primary-container sticky top-0 z-30">
       <div className="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
@@ -59,6 +65,19 @@ export default function Navbar({ activeTab, onTabChange, historyCount }) {
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={onToggleDarkMode}
+            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="ml-1 p-2 rounded border border-light-primary-container text-light-on-primary-container hover:bg-light-primary-container hover:text-accent-gold transition-colors"
+          >
+            {darkMode ? (
+              <Sun className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Moon className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
         </nav>
       </div>
     </header>
