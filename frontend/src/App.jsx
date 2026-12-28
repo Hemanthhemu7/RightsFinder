@@ -19,6 +19,22 @@ import ResourcesView from './components/ResourcesView';
 export default function App() {
   const [activeTab, setActiveTab] = useState('analyze');
   const [health, setHealth] = useState(null);
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem('rightsfinder-theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    try {
+      localStorage.setItem('rightsfinder-theme', darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [darkMode]);
 
   // Location selection shared across Analyzer & Resources
   const [selectedLocation, setSelectedLocation] = useState('all');
@@ -157,6 +173,8 @@ export default function App() {
         onTabChange={setActiveTab}
         health={health}
         historyCount={historyEntries.length}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((prev) => !prev)}
       />
 
       <main className="flex-1 w-full flex flex-col">
