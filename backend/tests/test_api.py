@@ -199,6 +199,18 @@ def test_rag_vector_search_endpoint():
         assert all(0.0 <= item["similarity_score"] <= 1.0 for item in data["results"])
 
 
+def test_quiz_endpoint():
+    with _client() as client:
+        r = client.get("/api/quiz", params={"count": 5})
+        assert r.status_code == 200
+        data = r.json()
+        assert data["total"] == 5
+        assert len(data["questions"]) == 5
+        assert data["disclaimer"] == MANDATORY_DISCLAIMER
+        for q in data["questions"]:
+            assert q["correct_answer"] in q["options"]
+
+
 def teardown_module(_module):
     if TEST_DB.exists():
         try:
