@@ -65,6 +65,7 @@ export async function downloadAnalysisReport({
   summary,
   matchedArticles,
   location,
+  format = 'pdf',
 }) {
   const response = await fetch(`${API_BASE}/documents/analysis-report`, {
     method: 'POST',
@@ -74,6 +75,7 @@ export async function downloadAnalysisReport({
       summary,
       matched_articles: matchedArticles || [],
       location: location || null,
+      format,
     }),
   });
   if (!response.ok) {
@@ -83,7 +85,7 @@ export async function downloadAnalysisReport({
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'RightsFinder_Analysis_Report.txt';
+  a.download = `RightsFinder_Analysis_Report.${format}`;
   document.body.appendChild(a);
   a.click();
   a.remove();

@@ -63,6 +63,7 @@ export default function AnalyzeView({
   rightsGroupCount,
   onOpenBrowse,
   onOpenResources,
+  t,
 }) {
   const [touched, setTouched] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -104,15 +105,15 @@ export default function AnalyzeView({
             <div className="inline-flex w-fit items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container">
               <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="font-mono text-mono-md">
-                PART III · FUNDAMENTAL RIGHTS (ARTICLES 12–35)
+                {t?.heroBadge || 'PART III · FUNDAMENTAL RIGHTS (ARTICLES 12–35)'}
               </span>
             </div>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
-              Understand how the Constitution protects you in everyday life.
+              {t?.heroTitle || 'Understand how the Constitution protects you in everyday life.'}
             </h1>
             <p className="font-body text-body-lg text-light-on-primary-container text-pretty">
-              Describe any real-life situation in plain language. RightsFinder matches it
-              strictly against the text of the Indian Constitution.
+              {t?.heroSubtitle ||
+                'Describe any real-life situation in plain language. RightsFinder matches it strictly against the text of the Indian Constitution.'}
             </p>
           </div>
 
@@ -120,19 +121,19 @@ export default function AnalyzeView({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-light-primary-container">
             <div className="flex items-center gap-gutter-xs text-light-on-primary-container">
               <Verified className="w-4 h-4 text-accent-gold shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm">Constitution-Only Grounding</span>
+              <span className="font-label text-label-sm">{t?.guard1 || 'Constitution-Only Grounding'}</span>
             </div>
             <div className="flex items-center gap-gutter-xs text-light-on-primary-container">
               <Gavel className="w-4 h-4 text-accent-gold shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm">Awareness, Not Legal Advice</span>
+              <span className="font-label text-label-sm">{t?.guard2 || 'Awareness, Not Legal Advice'}</span>
             </div>
             <div className="flex items-center gap-gutter-xs text-light-on-primary-container">
               <Ban className="w-4 h-4 text-accent-gold shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm">No Outcome Predictions</span>
+              <span className="font-label text-label-sm">{t?.guard3 || 'No Outcome Predictions'}</span>
             </div>
             <div className="flex items-center gap-gutter-xs text-light-on-primary-container">
               <Shield className="w-4 h-4 text-accent-gold shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm">Strict Out-of-Scope Filter</span>
+              <span className="font-label text-label-sm">{t?.guard4 || 'Strict Out-of-Scope Filter'}</span>
             </div>
           </div>
         </div>
@@ -149,7 +150,7 @@ export default function AnalyzeView({
           >
             <label className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-lg text-light-on-surface">
-                Describe your situation
+                {t?.inputLabel || 'Describe your situation'}
               </span>
               <textarea
                 id="situation-input"
@@ -239,12 +240,12 @@ export default function AnalyzeView({
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                    <span>Analyzing...</span>
+                    <span>{t?.analyzingBtn || 'Analyzing...'}</span>
                   </>
                 ) : (
                   <>
                     <Scale className="w-4 h-4" aria-hidden="true" />
-                    <span>Analyze Situation</span>
+                    <span>{t?.analyzeBtn || 'Analyze Situation'}</span>
                   </>
                 )}
               </button>
@@ -346,7 +347,7 @@ export default function AnalyzeView({
                     className="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container disabled:opacity-50 transition-colors"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
-                    <span>{downloading ? 'Preparing...' : 'Download Report'}</span>
+                    <span>{downloading ? 'Preparing PDF...' : 'Download PDF'}</span>
                   </button>
                   <button
                     type="button"

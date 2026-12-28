@@ -8,7 +8,7 @@ from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, Response
 from sqlalchemy.orm import Session
 
 from app.config import (
@@ -47,6 +47,7 @@ from app.services.documents import (
     generate_analysis_report_text,
     generate_document_content,
     load_locations,
+    render_text_as_pdf,
 )
 from app.services.gemini_service import analyze_with_gemini_or_fallback
 from app.services.guardrails import SUGGESTED_TOPICS, check_query_scope
@@ -430,12 +431,28 @@ def list_documents():
 
 
 @app.get("/api/documents/{doc_id}/download", tags=["Documents"])
-def download_document(doc_id: str, db: Session = Depends(get_db)):
-    """Download a citizen awareness guide or blank template as a clean text file."""
+def download_document(
+    doc_id: str,
+    format: str = Query(default="txt", pattern="^(txt|pdf)$"),
+    db: Session = Depends(get_db),
+):
+    """Download a citizen awareness guide or blank template as TXT or branded PDF."""
     generated = generate_document_content(doc_id, db)
     if not generated:
         raise HTTPException(status_code=404, detail="Document not found.")
     filename, content = generated
+    if format == "pdf":
+        meta = next((d for d in DOCUMENT_CATALOG if d["id"] == doc_id), None)
+        pdf_bytes = render_text_as_pdf(meta["title"] if meta else doc_id, content)
+        pdf_name = filename.rsplit(".", 1)[0] + ".pdf"
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'attachment; filename="{pdf_name}"',
+                "X-RightsFinder-Disclaimer": MANDATORY_DISCLAIMER,
+            },
+        )
     return PlainTextResponse(
         content=content,
         media_type="text/plain; charset=utf-8",
@@ -448,7 +465,7 @@ def download_document(doc_id: str, db: Session = Depends(get_db)):
 
 @app.post("/api/documents/analysis-report", tags=["Documents"])
 def download_analysis_report(payload: AnalysisReportRequest):
-    """Generate and download a printable awareness report from an analysis result."""
+    """Generate and download a printable awareness report (PDF or TXT)."""
     loc = find_location(payload.location) if payload.location else None
     content = generate_analysis_report_text(
         situation=payload.situation,
@@ -456,6 +473,16 @@ def download_analysis_report(payload: AnalysisReportRequest):
         matched_articles=payload.matched_articles,
         location=loc,
     )
+    if payload.format == "pdf":
+        pdf_bytes = render_text_as_pdf("Situation Analysis Awareness Report", content)
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": 'attachment; filename="RightsFinder_Analysis_Report.pdf"',
+                "X-RightsFinder-Disclaimer": MANDATORY_DISCLAIMER,
+            },
+        )
     return PlainTextResponse(
         content=content,
         media_type="text/plain; charset=utf-8",

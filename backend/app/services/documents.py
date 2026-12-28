@@ -4,6 +4,7 @@ All generated files strictly include the mandatory disclaimer and avoid
 legal advice, external statute hallucinations, or outcome predictions.
 """
 
+import io
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -248,3 +249,153 @@ def generate_analysis_report_text(
     lines.append("")
     lines.append(f"MANDATORY NOTICE: {MANDATORY_DISCLAIMER}")
     return "\n".join(lines)
+
+
+def render_text_as_pdf(title: str, body_text: str) -> bytes:
+    """Render any RightsFinder awareness document or report as a branded A4 PDF."""
+    from xml.sax.saxutils import escape
+
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.units import mm
+    from reportlab.platypus import (
+        HRFlowable,
+        Paragraph,
+        SimpleDocTemplate,
+        Spacer,
+        Table,
+        TableStyle,
+    )
+
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(
+        buffer,
+        pagesize=A4,
+        leftMargin=18 * mm,
+        rightMargin=18 * mm,
+        topMargin=18 * mm,
+        bottomMargin=18 * mm,
+        title=f"RightsFinder — {title}",
+        author="RightsFinder",
+    )
+
+    navy = colors.HexColor("#001432")
+    gold = colors.HexColor("#D97707")
+    amber_bg = colors.HexColor("#FFDCC3")
+    amber_fg = colors.HexColor("#2F1500")
+    slate = colors.HexColor("#0D1C2E")
+
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        "RFTitle",
+        parent=styles["Heading1"],
+        fontName="Helvetica-Bold",
+        fontSize=16,
+        leading=20,
+        textColor=colors.white,
+    )
+    sub_style = ParagraphStyle(
+        "RFSub",
+        parent=styles["Normal"],
+        fontName="Helvetica",
+        fontSize=9,
+        leading=12,
+        textColor=colors.HexColor("#D7E3FF"),
+    )
+    disc_style = ParagraphStyle(
+        "RFDisc",
+        parent=styles["Normal"],
+        fontName="Helvetica-Bold",
+        fontSize=9,
+        leading=12,
+        textColor=amber_fg,
+    )
+    heading_style = ParagraphStyle(
+        "RFHeading",
+        parent=styles["Heading2"],
+        fontName="Helvetica-Bold",
+        fontSize=11,
+        leading=14,
+        textColor=navy,
+        spaceBefore=8,
+        spaceAfter=2,
+    )
+    body_style = ParagraphStyle(
+        "RFBody",
+        parent=styles["Normal"],
+        fontName="Helvetica",
+        fontSize=9.5,
+        leading=13.5,
+        textColor=slate,
+        spaceAfter=2,
+    )
+
+    story = []
+
+    # Navy Header Banner
+    banner = Table(
+        [
+            [Paragraph("RIGHTSFINDER — KNOW YOUR RIGHTS", sub_style)],
+            [Paragraph(escape(title), title_style)],
+        ],
+        colWidths=[doc.width],
+    )
+    banner.setStyle(
+        TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), navy),
+            ("LEFTPADDING", (0, 0), (-1, -1), 12),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 12),
+            ("TOPPADDING", (0, 0), (-1, 0), 10),
+            ("BOTTOMPADDING", (0, -1), (-1, -1), 12),
+            ("LINEBELOW", (0, -1), (-1, -1), 3, gold),
+        ])
+    )
+    story.append(banner)
+    story.append(Spacer(1, 8))
+
+    # Mandatory Disclaimer Box
+    disc_box = Table(
+        [[Paragraph(f"MANDATORY NOTICE: {escape(MANDATORY_DISCLAIMER)}", disc_style)]],
+        colWidths=[doc.width],
+    )
+    disc_box.setStyle(
+        TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), amber_bg),
+            ("BOX", (0, 0), (-1, -1), 0.75, gold),
+            ("LEFTPADDING", (0, 0), (-1, -1), 10),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+            ("TOPPADDING", (0, 0), (-1, -1), 7),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+        ])
+    )
+    story.append(disc_box)
+    story.append(Spacer(1, 10))
+
+    # Body lines (skip duplicate ASCII header banners)
+    for raw_line in body_text.splitlines():
+        line = raw_line.rstrip()
+        if not line:
+            story.append(Spacer(1, 4))
+            continue
+        if set(line.strip()) <= {"=", "-"} and len(line.strip()) >= 10:
+            story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor("#C4C6CF")))
+            story.append(Spacer(1, 3))
+            continue
+        if line.startswith(("RIGHTSFINDER —", "MANDATORY NOTICE:")):
+            continue
+        if line.startswith(("ARTICLE ", "SUMMARY:", "CITIZEN SITUATION", "MATCHED CONSTITUTIONAL")):
+            story.append(Paragraph(escape(line), heading_style))
+        else:
+            story.append(Paragraph(escape(line), body_style))
+
+    def _footer(canvas, _doc):
+        canvas.saveState()
+        canvas.setFont("Helvetica", 8)
+        canvas.setFillColor(colors.HexColor("#64748B"))
+        canvas.drawString(18 * mm, 10 * mm, MANDATORY_DISCLAIMER)
+        canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Page {canvas.getPageNumber()}")
+        canvas.restoreState()
+
+    doc.build(story, onFirstPage=_footer, onLaterPages=_footer)
+    return buffer.getvalue()

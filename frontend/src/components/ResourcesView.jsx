@@ -158,18 +158,27 @@ export default function ResourcesView({
                   {doc.description}
                 </p>
 
-                <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div className="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                   <span className="font-mono text-[11px] text-light-on-surface-variant truncate">
-                    {doc.filename}
+                    {doc.filename.replace(/\.txt$/i, '')}
                   </span>
-                  <a
-                    href={doc.download_url}
-                    download={doc.filename}
-                    className="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors shrink-0"
-                  >
-                    <Download className="w-4 h-4" aria-hidden="true" />
-                    <span>Download</span>
-                  </a>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={`${doc.download_url}?format=pdf`}
+                      download={doc.filename.replace(/\.txt$/i, '.pdf')}
+                      className="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors"
+                    >
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      <span>PDF</span>
+                    </a>
+                    <a
+                      href={`${doc.download_url}?format=txt`}
+                      download={doc.filename}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low transition-colors"
+                    >
+                      <span>TXT</span>
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}

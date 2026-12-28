@@ -110,6 +110,7 @@ class AnalysisReportRequest(BaseModel):
     summary: str
     matched_articles: List[dict] = Field(default_factory=list)
     location: Optional[str] = None
+    format: Literal["txt", "pdf"] = "pdf"
 
 
 class AnalyzeResponse(BaseModel):

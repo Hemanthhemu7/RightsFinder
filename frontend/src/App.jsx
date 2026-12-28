@@ -16,6 +16,7 @@ import HistoryView from './components/HistoryView';
 import Navbar from './components/Navbar';
 import QuizView from './components/QuizView';
 import ResourcesView from './components/ResourcesView';
+import { TRANSLATIONS } from './i18n';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('analyze');
@@ -27,6 +28,22 @@ export default function App() {
       return false;
     }
   });
+  const [lang, setLang] = useState(() => {
+    try {
+      return localStorage.getItem('rightsfinder-lang') || 'en';
+    } catch {
+      return 'en';
+    }
+  });
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('rightsfinder-lang', lang);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [lang]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
@@ -176,6 +193,9 @@ export default function App() {
         historyCount={historyEntries.length}
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((prev) => !prev)}
+        lang={lang}
+        onChangeLang={setLang}
+        t={t}
       />
 
       <main className="flex-1 w-full flex flex-col">
@@ -194,6 +214,7 @@ export default function App() {
             rightsGroupCount={categories.length || 6}
             onOpenBrowse={() => setActiveTab('browse')}
             onOpenResources={() => setActiveTab('resources')}
+            t={t}
           />
         )}
 

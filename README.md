@@ -1,9 +1,16 @@
 # RightsFinder — Know Your Rights
 
+[![CI](https://github.com/Hemanthhemu7/RightsFinder/actions/workflows/ci.yml/badge.svg)](https://github.com/Hemanthhemu7/RightsFinder/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-001432?style=flat-square&logo=render&logoColor=D97707)](https://rightsfinder-frontend.onrender.com)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+
 A full-stack Citizen Awareness & LegalTech web application that helps people understand their **Fundamental Rights under Part III (Articles 12–35) of the Constitution of India** in plain, everyday language.
 
 - **Live Web App:** https://rightsfinder-frontend.onrender.com
 - **Live Backend API Docs (Swagger):** https://rightsfinder-backend.onrender.com/docs
+- **Live RAG Search Demo:** https://rightsfinder-backend.onrender.com/api/rag/search?q=cops%20locked%20up%20my%20friend%20with%20no%20advocate&top_k=3
 - **GitHub Repository:** https://github.com/Hemanthhemu7/RightsFinder
 
 > **Mandatory Disclaimer:** This is for awareness, not legal advice. Consult a lawyer.

@@ -159,11 +159,40 @@ def test_locations_and_documents_endpoints():
                     }
                 ],
                 "location": "karnataka",
+                "format": "txt",
             },
         )
         assert rep.status_code == 200
         assert "Karnataka State Legal Services Authority" in rep.text
         assert MANDATORY_DISCLAIMER in rep.text
+
+        # Real PDF downloads
+        pdf_doc = client.get("/api/documents/arrest-safeguards-checklist/download?format=pdf")
+        assert pdf_doc.status_code == 200
+        assert pdf_doc.headers.get("content-type") == "application/pdf"
+        assert pdf_doc.content.startswith(b"%PDF-")
+
+        pdf_rep = client.post(
+            "/api/documents/analysis-report",
+            json={
+                "situation": "Test arrest situation",
+                "summary": "Matches Article 22",
+                "matched_articles": [
+                    {
+                        "article_number": "22",
+                        "title": "Protection against arrest",
+                        "category": "Right to Freedom",
+                        "constitution_text": "No person...",
+                        "plain_explanation": "Right to lawyer...",
+                    }
+                ],
+                "location": "karnataka",
+                "format": "pdf",
+            },
+        )
+        assert pdf_rep.status_code == 200
+        assert pdf_rep.headers.get("content-type") == "application/pdf"
+        assert pdf_rep.content.startswith(b"%PDF-")
 
 
 def test_history_lifecycle():
