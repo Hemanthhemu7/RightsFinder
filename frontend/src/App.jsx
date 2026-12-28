@@ -14,6 +14,7 @@ import BrowseArticlesView from './components/BrowseArticlesView';
 import Footer from './components/Footer';
 import HistoryView from './components/HistoryView';
 import Navbar from './components/Navbar';
+import QuizView from './components/QuizView';
 import ResourcesView from './components/ResourcesView';
 
 export default function App() {
@@ -216,6 +217,8 @@ export default function App() {
             error={resourcesError}
           />
         )}
+
+        {activeTab === 'quiz' && <QuizView />}
 
         {activeTab === 'history' && (
           <HistoryView
