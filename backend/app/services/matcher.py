@@ -9,6 +9,7 @@ from app.config import MANDATORY_DISCLAIMER
 from app.models import ConstitutionalArticle
 from app.schemas import MatchedArticleOut
 from app.services.guardrails import SUGGESTED_TOPICS
+from app.services.rag_engine import retrieve_top_articles
 
 # Curated multi-word phrase boosts for high-accuracy everyday situation matching.
 PHRASE_BOOSTS: List[Tuple[str, Dict[str, int]]] = [
@@ -174,6 +175,14 @@ def match_articles_offline(
         overlap = query_tokens.intersection(title_tokens)
         if overlap:
             scores[article.article_number] += len(overlap) * 2
+
+    # 4. Hybrid RAG boost: TF-IDF cosine similarity vector retrieval
+    rag_hits = retrieve_top_articles(situation, db, top_k=6)
+    for art, sim in rag_hits:
+        if sim >= 0.12:
+            scores[art.article_number] += int(round(sim * 20))
+            if not reasons[art.article_number]:
+                reasons[art.article_number].append(f"semantic similarity ({sim:.2f})")
 
     # Rank non-omitted articles first unless the user explicitly asked about property/omitted article.
     ranked = sorted(
