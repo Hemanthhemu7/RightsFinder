@@ -13,6 +13,7 @@ from app.services.guardrails import (
     sanitize_no_outcome_prediction,
 )
 from app.services.matcher import match_articles_offline
+from app.services.rag_engine import retrieve_top_articles
 
 logger = logging.getLogger(__name__)
 
@@ -74,13 +75,18 @@ def analyze_with_gemini_or_fallback(
         rejection_reason = None if in_scope else summary
         return in_scope, "local_fallback", summary, rejection_reason, matched, suggested
 
-    articles = (
+    all_articles = (
         db.query(ConstitutionalArticle)
         .order_by(ConstitutionalArticle.sort_order.asc())
         .all()
     )
-    article_map = {a.article_number.upper(): a for a in articles}
-    context = _build_reference_context(articles)
+    article_map = {a.article_number.upper(): a for a in all_articles}
+
+    # RAG Step 1 (Retrieve): fetch top-K most relevant Articles via TF-IDF cosine similarity
+    rag_results = retrieve_top_articles(situation, db, top_k=6)
+    retrieved_articles = [art for art, score in rag_results if score > 0.05] or all_articles[:10]
+    # RAG Step 2 (Augment): inject ONLY retrieved Articles into the grounded prompt
+    context = _build_reference_context(retrieved_articles)
 
     prompt = (
         f"REFERENCE ARTICLES (Part III - Indian Constitution):\n{context}\n\n"
