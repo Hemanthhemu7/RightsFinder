@@ -60,6 +60,16 @@ export function fetchQuiz(count = 6) {
   return request(`/quiz?count=${encodeURIComponent(count)}`);
 }
 
+export function fetchAnalytics() {
+  return request('/analytics');
+}
+
+export function searchRag(q, topK = 5) {
+  return request(
+    `/rag/search?q=${encodeURIComponent(q)}&top_k=${encodeURIComponent(topK)}`
+  );
+}
+
 export async function downloadAnalysisReport({
   situation,
   summary,

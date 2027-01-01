@@ -240,6 +240,45 @@ def test_quiz_endpoint():
             assert q["correct_answer"] in q["options"]
 
 
+def test_security_headers_tracing_and_rate_limit():
+    with _client() as client:
+        r = client.get("/api/health")
+        assert r.status_code == 200
+        assert "X-Request-ID" in r.headers
+        assert "X-Response-Time-Ms" in r.headers
+        assert r.headers.get("X-Content-Type-Options") == "nosniff"
+        assert r.headers.get("X-Frame-Options") == "DENY"
+        assert "microphone=(self)" in r.headers.get("Permissions-Policy", "")
+
+        post_r = client.post("/api/chat", json={"message": "Explain Article 14"})
+        assert post_r.status_code == 200
+        assert post_r.headers.get("X-RateLimit-Limit") == "30"
+        assert int(post_r.headers.get("X-RateLimit-Remaining", "-1")) >= 0
+
+
+def test_analytics_and_csv_export():
+    with _client() as client:
+        client.delete("/api/history")
+        client.post("/api/analyze", json={"situation": "Police arrested my friend without reason."})
+        client.post("/api/analyze", json={"situation": "Write a Python script to sort numbers."})
+
+        a = client.get("/api/analytics")
+        assert a.status_code == 200
+        data = a.json()
+        assert data["disclaimer"] == MANDATORY_DISCLAIMER
+        assert data["total_queries"] == 2
+        assert data["in_scope_queries"] == 1
+        assert data["guardrail_blocked_queries"] == 1
+        assert data["rag_stats"]["vocabulary_size"] > 100
+        assert len(data["top_articles"]) >= 1
+
+        csv_r = client.get("/api/history/export")
+        assert csv_r.status_code == 200
+        assert "text/csv" in csv_r.headers.get("content-type", "")
+        assert "attachment;" in csv_r.headers.get("content-disposition", "")
+        assert "Matched Articles" in csv_r.text
+
+
 def teardown_module(_module):
     if TEST_DB.exists():
         try:

@@ -17,6 +17,7 @@ export default function Navbar({
     { id: 'browse', label: t?.navBrowse || 'Browse Articles' },
     { id: 'resources', label: t?.navResources || 'Legal Aid & Docs' },
     { id: 'quiz', label: t?.navQuiz || 'Rights Quiz' },
+    { id: 'analytics', label: 'Analytics' },
     { id: 'history', label: t?.navHistory || 'Query History' },
   ];
 

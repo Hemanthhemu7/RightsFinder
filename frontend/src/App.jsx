@@ -9,6 +9,7 @@ import {
   fetchHistory,
   fetchLocations,
 } from './api';
+import AnalyticsView from './components/AnalyticsView';
 import AnalyzeView from './components/AnalyzeView';
 import BrowseArticlesView from './components/BrowseArticlesView';
 import Footer from './components/Footer';
@@ -240,6 +241,8 @@ export default function App() {
         )}
 
         {activeTab === 'quiz' && <QuizView />}
+
+        {activeTab === 'analytics' && <AnalyticsView />}
 
         {activeTab === 'history' && (
           <HistoryView

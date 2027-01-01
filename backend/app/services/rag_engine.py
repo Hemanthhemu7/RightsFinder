@@ -220,3 +220,13 @@ def retrieve_top_articles(
     )
     row_map = {r.article_number: r for r in rows}
     return [(row_map[num], score) for num, score in ranked if num in row_map]
+
+
+def get_rag_stats(db: Session) -> Dict[str, int | str]:
+    """Return live RAG vector index metadata for observability/analytics."""
+    index = get_rag_index(db)
+    return {
+        "engine": "tfidf-cosine-vector-rag",
+        "indexed_articles": len(index.article_meta),
+        "vocabulary_size": len(index.idf),
+    }

@@ -1,7 +1,10 @@
 """Main FastAPI application for RightsFinder - Know Your Rights."""
 
+import csv
+import io
 import json
 import logging
+from collections import Counter
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from typing import Optional
@@ -19,6 +22,7 @@ from app.config import (
     MANDATORY_DISCLAIMER,
 )
 from app.database import Base, SessionLocal, engine, get_db
+from app.middleware import SecurityAndTracingMiddleware, SlidingWindowRateLimiter
 from app.models import ConstitutionalArticle, QueryHistory
 from app.schemas import (
     AnalysisReportRequest,
@@ -52,7 +56,7 @@ from app.services.documents import (
 from app.services.gemini_service import analyze_with_gemini_or_fallback
 from app.services.guardrails import SUGGESTED_TOPICS, check_query_scope
 from app.services.quiz import get_quiz_questions
-from app.services.rag_engine import retrieve_top_articles
+from app.services.rag_engine import get_rag_stats, retrieve_top_articles
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -88,7 +92,10 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID", "X-Response-Time-Ms", "X-RateLimit-Limit", "X-RateLimit-Remaining"],
 )
+app.add_middleware(SlidingWindowRateLimiter)
+app.add_middleware(SecurityAndTracingMiddleware)
 
 
 def _article_to_out(article: ConstitutionalArticle) -> ArticleOut:
@@ -523,3 +530,74 @@ def rag_vector_search(
 def quiz_questions(count: int = Query(default=6, ge=1, le=10)):
     """Return randomized Constitutional Rights awareness quiz questions."""
     return get_quiz_questions(count=count)
+
+
+@app.get("/api/analytics", tags=["Observability"])
+def get_analytics(db: Session = Depends(get_db)):
+    """Return live platform analytics, guardrail metrics, and RAG index stats."""
+    rows = db.query(QueryHistory).order_by(QueryHistory.created_at.desc()).all()
+    total_queries = len(rows)
+    in_scope_count = sum(1 for r in rows if r.in_scope)
+    blocked_count = total_queries - in_scope_count
+    in_scope_rate = round((in_scope_count / total_queries) * 100, 1) if total_queries else 0.0
+
+    mode_counts = Counter(r.mode for r in rows)
+    article_counts: Counter = Counter()
+    for r in rows:
+        try:
+            nums = json.loads(r.matched_article_numbers_json or "[]")
+            for num in nums:
+                article_counts[str(num)] += 1
+        except Exception:
+            continue
+
+    top_articles = [
+        {"article_number": num, "count": cnt}
+        for num, cnt in article_counts.most_common(6)
+    ]
+
+    return {
+        "disclaimer": MANDATORY_DISCLAIMER,
+        "total_queries": total_queries,
+        "in_scope_queries": in_scope_count,
+        "guardrail_blocked_queries": blocked_count,
+        "in_scope_rate_pct": in_scope_rate,
+        "modes": {
+            "local_fallback": mode_counts.get("local_fallback", 0),
+            "gemini": mode_counts.get("gemini", 0),
+            "guardrail": mode_counts.get("guardrail", 0),
+        },
+        "top_articles": top_articles,
+        "rag_stats": get_rag_stats(db),
+        "rate_limit": {
+            "max_requests": 30,
+            "window_seconds": 60,
+            "protected_endpoints": ["/api/analyze", "/api/chat"],
+        },
+    }
+
+
+@app.get("/api/history/export", tags=["History"])
+def export_history_csv(db: Session = Depends(get_db)):
+    """Export the SQLite query history audit log as a downloadable CSV file."""
+    rows = (
+        db.query(QueryHistory)
+        .order_by(QueryHistory.created_at.desc(), QueryHistory.id.desc())
+        .all()
+    )
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["ID", "Timestamp (UTC)", "In Scope", "Engine Mode", "Matched Articles", "Situation"])
+    for r in rows:
+        nums = ", ".join(json.loads(r.matched_article_numbers_json or "[]"))
+        ts = r.created_at.isoformat() if r.created_at else ""
+        writer.writerow([r.id, ts, "Yes" if r.in_scope else "No", r.mode, nums, r.situation])
+
+    return Response(
+        content=buf.getvalue().encode("utf-8"),
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": 'attachment; filename="RightsFinder_Query_History.csv"',
+            "X-RightsFinder-Disclaimer": MANDATORY_DISCLAIMER,
+        },
+    )
