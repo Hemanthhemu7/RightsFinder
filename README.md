@@ -162,12 +162,27 @@ npm run dev
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Health status, seeded Article count, active mode (`gemini` or `local_fallback`). |
-| `POST` | `/api/analyze` | Analyzes `{ "situation": "..." }` against Part III with strict guardrails and saves to history. |
+| `POST` | `/api/analyze` | Analyzes `{ "situation": "...", "location": "..." }` with strict guardrails, hybrid RAG, and rate limiting. |
+| `POST` | `/api/chat` | Floating chatbot widget endpoint returning `{ reply: string }` (rate-limited). |
+| `GET` | `/api/rag/search` | Live TF-IDF cosine vector RAG retrieval inspector (`?q=...&top_k=5`). |
+| `GET` | `/api/analytics` | Live SQLite telemetry: query counts, in-scope rate, top Articles, RAG stats, and rate limits. |
+| `GET` | `/api/quiz` | Randomized Part III Fundamental Rights awareness quiz (`?count=6`). |
+| `GET` | `/api/locations` | 15 States/UTs Legal Services Authorities + 5 national emergency helplines. |
+| `GET` | `/api/documents` | Catalog of downloadable citizen awareness guides and blank templates. |
+| `GET` | `/api/documents/{doc_id}/download` | Downloads any guide/template as branded **PDF** (`?format=pdf`) or **TXT** (`?format=txt`). |
+| `POST` | `/api/documents/analysis-report` | Generates a downloadable **PDF** or **TXT** report for any analysis result. |
 | `GET` | `/api/articles` | Lists Articles 12–35. Supports `?category=`, `?search=`, and `?include_omitted=`. |
 | `GET` | `/api/articles/{article_number}` | Retrieves a single Article (e.g., `/api/articles/21A`). |
 | `GET` | `/api/history` | Lists stored search history entries (`?limit=50`). |
+| `GET` | `/api/history/export` | Exports the SQLite query history audit log as **CSV**. |
 | `DELETE` | `/api/history/{id}` | Deletes a specific history record. |
 | `DELETE` | `/api/history` | Clears all stored history records. |
+
+### v2.0 Production Highlights
+- **Security & Observability Middleware:** Sliding-window per-IP rate limiting (`30 req / 60s` returning `HTTP 429`), `X-Request-ID` tracing, `X-Response-Time-Ms` latency headers, and hardened HTTP security headers (`nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`).
+- **Analytics & Live RAG Inspector Dashboard:** KPI cards, top matched Articles bar chart, engine breakdown, CSV audit export, and interactive TF-IDF cosine similarity inspector.
+- **Multilingual & Accessible UI:** English / Hindi / Kannada (`EN | हि | ಕ`) switcher, dark/light mode toggle, branded `reportlab` PDF exports, interactive Rights Quiz, and Web Speech API voice chatbot.
+- **Automated Quality:** **11/11 `pytest` tests** + **GitHub Actions CI** (backend `pytest` + frontend `vite build`).
 
 Every endpoint response includes:
 
